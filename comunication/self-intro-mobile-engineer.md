@@ -144,7 +144,7 @@ that ships real products affecting people's home networks every day.
 
 ```
 I'm a software engineer with over seven years of experience,
-specialising with Nodejs in BE development, ReactJS in FE developement, Swift iOS and cross-platform mobile development with React Native and Flutter.
+specialising in Swift iOS and cross-platform mobile development with React Native and Flutter.
 
 My background is in Information Security, which gave me a solid
 foundation in programming and security thinking.
