@@ -3,7 +3,7 @@
 > Role in the JD: React Native Developer (Middle - Senior), fully remote in Vietnam
 > Project: mobile banking app for an international bank, English-speaking client team
 > Round: technical interview
-> My angle: an engineer who cares about the product. Two themes run through every answer: **user experience** and **security**. Leadership comes at the end.
+> My angle: an engineer who cares about the product. Two main themes run through every answer: **user experience** and **security**. Two supporting themes: **performance** (users feel it as UX) and **an AI-assisted workflow with human review** (how I work). Leadership comes at the end.
 
 ---
 
@@ -13,6 +13,8 @@
 - [ ] **Fix the CV conflict about Algorz.** The CV says "Solo Fullstack Owner" for Aimoji, Aixercise and Musaic. In this interview you will say you built a team of four. Either update the CV ("Founder / Tech Lead, team of 4") or say clearly which parts you built alone and which parts the team built. An interviewer who sees both versions will ask.
 - [ ] For each project in section 3, check every sentence. If you cannot talk about it for five minutes, delete it.
 - [ ] Prepare one real number for UX (a crash rate, a drop-off, a support ticket count) if you have one. Do not invent one.
+- [ ] Prepare one real performance case for section 5A: what was slow, how you measured it, what you changed, the result. Fill in `[___]` there or delete the line.
+- [ ] Prepare the details of the AI merge request review at NetComm for section 5B: which tool or model, what it checks, what the team does with its comments.
 - [ ] Have links ready: MSB Digital Bank, Finhay, and one Algorz app.
 
 Speaking rules:
@@ -20,23 +22,31 @@ Speaking rules:
 - For every project, use the same shape: **context, my role, one UX decision, one security decision, what I learned.**
 - If you do not know: "I haven't done that in production. Here is how I would approach it."
 
+Phrases to manage the conversation (from the SpeakFun structures):
+
+- Unclear question: "Just to clarify, does this mean that ...?"
+- Before a long answer: "Let me walk you through ..."
+- When they challenge you: "I see your point." / "That makes sense." Then give your view.
+- To close a long answer: "So just to summarize, ..."
+- When you need a moment: "That's a good question. Let me think for a second."
+
 ---
 
 ## 1. Tell me about yourself (technical version, about 2 minutes)
 
 > Hi, I'm Long. I'm a mobile engineer in Ha Noi with over seven years of experience. React Native is my main stack, and I also work with Flutter and native iOS and Android, so I'm comfortable when a feature needs a native module.
 >
-> Most of my work is in banking and fintech: MSB Digital Bank, Finhay, and ViettelPay Pro. Today I'm at NetComm Wireless, on a React Native app that sets up and manages networking devices.
+> Most of my work is in banking and fintech: MSB Digital Bank, Finhay, and ViettelPay Pro. At NetComm Wireless, I work on a React Native app that sets up and manages networking devices.
 >
-> Across these projects, I care most about two things. First, the user experience: a banking flow should be clear, it should never leave the user unsure whether their money moved, and it should recover when something fails. Second, security: secure storage, biometrics, certificate pinning, and safe transaction flows.
+> Across these projects, I care most about two things. First, the user experience: a banking flow should be clear, it should never leave the user unsure whether their money moved, and it should recover when something fails. Second, security: secure storage, biometrics, certificate pinning, and safe transaction flows. And because users feel performance as UX, I also care about a fast start, smooth lists, and no frozen screens.
 >
-> I think these two matter even more now. AI tools help us write code much faster, so writing code is no longer the hard part. The hard part is the decisions: what the user sees when something fails, and what the app must never do with their data. That's where I want to spend my time.
+> I think these matter even more now. AI tools help us write code much faster, and I use them every day in a clear workflow: AI drafts, I review, and I always review anything that touches auth, storage or money myself. So writing code is no longer the hard part. The hard part is the decisions: what the user sees when something fails, and what the app must never do with their data. That's where I want to spend my time.
 >
-> I also build my own products with a small team, which taught me to think about the whole product, not only my ticket.
+> I also build my own products with a small team. I really enjoy that work, because it taught me to think about the whole product, not only my ticket.
 
 Short version (30 seconds):
 
-> I'm a React Native engineer with seven years of experience, mostly banking and fintech: MSB, Finhay and ViettelPay Pro. I focus on two things: the user experience of financial flows, and mobile security. I also run a small product team, so I think about the product end to end.
+> I'm a React Native engineer with seven years of experience, mostly banking and fintech: MSB, Finhay and ViettelPay Pro. I focus on the user experience of financial flows, mobile security, and performance. I use AI every day, with human review on every risky change. I also run a small product team, so I think about the product end to end.
 
 ---
 
@@ -44,9 +54,9 @@ Short version (30 seconds):
 
 > Because in banking, these are the two things the user actually feels. Users don't see my architecture. They see whether the transfer screen is clear, whether the app tells them what happened after a timeout, and whether they can trust it with their account.
 >
-> And with AI writing more code, the risk changes. It's easy to generate a screen that works on the happy path. It's harder to get the failure states, the accessibility, and the security right. Those need human judgment and review, so that's where I put my effort.
+> I'd like to point out that, with AI writing more code, the risk changes. It's easy to generate a screen that works on the happy path. It's harder to get the failure states, the accessibility, and the security right. Those need human judgment and review, so that's where I put my effort.
 
-How I use AI in my work (if they ask):
+If they ask how you use AI, see section 5B. Short version:
 
 > I use AI for boilerplate, tests and first drafts. At NetComm I set up an AI-assisted merge request review on GitLab CI. But I review every line that touches auth, storage, or money myself. AI is a fast junior developer. It doesn't own the risk.
 
@@ -56,6 +66,12 @@ How I use AI in my work (if they ask):
 
 Use these when they say "Tell me about a project" or "Walk me through your architecture". Pick the project that fits the question.
 
+How to start each project (structures 82-84):
+> "I'd like to talk about a project where ... / The project was about ... / Our team was building ... / My main responsibility was ..."
+
+How to end each project:
+> "What I learned was ..." / "I'm proud of this project because ..."
+
 ### 3.1 MSB Digital Bank (React Native, banking)
 
 **Context.** Retail internet banking app, 100K+ downloads on Google Play. A super app: each business domain is a micro front-end module loaded at runtime with Module Federation and Re.Pack.
@@ -63,15 +79,15 @@ Use these when they say "Tell me about a project" or "Walk me through your archi
 **My role.** Account domain and daily transactions: account inquiry, transaction history, transfer, bill payment, top-up, savings. Clean Architecture with hooks, Zustand, React Hook Form and Zod. Release support across DEV, SIT, UAT, pilot and production.
 
 **UX decisions.**
-> In a super app, many teams build screens, so the biggest UX risk is inconsistency. My module used the host's shared popup, toast and spinner through the host contract, so a transfer error in my module looks the same as one in another module. For forms, React Hook Form with Zod gave validation at the field level, so the user sees the problem next to the field, not after they press submit.
+> In a super app, many teams build screens, so the biggest UX risk is inconsistency. My module used the host's shared popup, toast and spinner through the host contract, so a transfer error in my module looks the same as one in another module. For forms, React Hook Form with Zod gave validation at the field level. This allowed us to show the problem next to the field, not after the user presses submit.
 
 **Security decisions.**
-> Auth and the HTTP client come from the host app through a contract. My module never stores tokens itself. That's a security decision, not only an architecture one: one owner for the session means one place to fix a bug.
+> Auth and the HTTP client come from the host app through a contract. My module never stores tokens itself. That's a security decision, not only an architecture one. The main benefit is that one owner for the session means one place to fix a bug.
 
 Only if accurate: "I worked on FIDO transaction signing, where the private key stays in Secure Enclave and Face ID only unlocks it." Say it only if you can answer: what is signed, where the challenge comes from, what happens when the user adds a new fingerprint.
 
 **What I learned.**
-> Boundaries matter. When a module respects the host contract, the whole app behaves the same, and the security model stays simple.
+> What I learned was that boundaries matter. When a module respects the host contract, the whole app behaves the same, and the security model stays simple.
 
 Likely follow-ups:
 - How do modules share state? (They don't share stores. They talk through the host contract and navigation params.)
@@ -85,13 +101,13 @@ Likely follow-ups:
 **My role.** Native iOS and Flutter. Bridge contracts, migration plan for the eKYC UI, auth flows with social sign-in and token handling.
 
 **UX decisions.**
-> eKYC is where many users give up, so every step must guide them. The capture screen tells them how to hold the card. After a step succeeds, I used replacement navigation, so the back button can't take them into a finished step and break the flow. And the flow always ends with a clear result, success or cancel, never a silent screen.
+> One challenge is that eKYC is where many users give up, so every step must guide them. The capture screen tells them how to hold the card. After a step succeeds, I used replacement navigation, so the back button can't take them into a finished step and break the flow. And the flow always ends with a clear result, success or cancel, never a silent screen.
 
 **Security decisions.**
-> The NFC and liveness SDKs stay native, because they are security-sensitive and need native APIs. Only the UI moved to Flutter. Tokens go in Keychain, and the API uses certificate pinning with Alamofire.
+> We decided to keep the NFC and liveness SDKs native, because they are security-sensitive and need native APIs. Only the UI moved to Flutter. Tokens go in Keychain, and the API uses certificate pinning with Alamofire.
 
 **Release decision.**
-> We rolled out the new flow behind Remote Config, with a fallback to the old native flow. In a regulated flow, I'd rather have a switch than a hotfix.
+> We rolled out the new flow behind Remote Config, with a fallback to the old native flow. In a regulated flow, it is safer to have a switch than a hotfix.
 
 **What I learned.**
 > In a financial flow, the hard part is not the screen. It's the boundaries: who owns the SDK, who owns the state, and what happens when something fails in the middle.
@@ -108,7 +124,7 @@ Honesty note: Finhay was native iOS and Flutter, not React Native. Say it first:
 > Agents process many payments a day, so I focused on speed and clarity: search, select-all, batch payment, and filters by date, status and phone. Failed or pending records can be retried from history, so the agent doesn't re-enter the payment. I also built the empty, maintenance and result states, because an agent needs to know immediately whether the payment went through.
 
 **Security and safety.**
-> Retrying a payment is dangerous if it's not controlled. Retry went through one shared payment flow, so the same checks applied every time, instead of each screen having its own copy of the logic.
+> Retrying a payment can be dangerous because the same payment could go through twice. To reduce this risk, retry went through one shared payment flow. As a result, the same checks applied every time, instead of each screen having its own copy of the logic.
 
 **What I learned.**
 > Shared flows are a safety feature. One payment path is easier to test and harder to break.
@@ -118,7 +134,7 @@ Honesty note: Finhay was native iOS and Flutter, not React Native. Say it first:
 **Context.** React Native 0.80 companion app for networking hardware, five product lines, about 90 routes, 11 Redux slices. Team in Australia and Vietnam.
 
 **UX decisions.**
-> Device setup takes several minutes and many things can fail: Bluetooth, Wi-Fi, a reboot. I built resumable setup with checkpoints, so an interrupted install returns the user to the exact step instead of starting again. I also added animated guidance that matches the device LED state, and improved accessibility on shared components: list rows that a screen reader and test tools can address one by one, correct switch roles and states.
+> One challenge is that device setup takes several minutes and many things can fail: Bluetooth, Wi-Fi, a reboot. To fix this, I built resumable setup with checkpoints. As a result, an interrupted install returns the user to the exact step instead of starting again. I also added animated guidance that matches the device LED state, and improved accessibility on shared components: list rows that a screen reader and test tools can address one by one, correct switch roles and states.
 
 **Security decisions.**
 > The local device channel uses mTLS client certificates and certificate pinning. Firmware download and firmware upload use two separate channels on purpose: public CA for download from the server, a pinned and authenticated channel for upload to the device. Before provisioning, the app checks the device identity, so it never sends Wi-Fi credentials to the wrong device.
@@ -157,7 +173,7 @@ Fill in before the call: which products the team built together, how you hired t
 
 > I think in four layers.
 >
-> **Storage.** Tokens and secrets in Keychain on iOS and Keystore-backed storage on Android, never in AsyncStorage.
+> **Storage.** Tokens and secrets in Keychain on iOS and Keystore-backed storage on Android, never in AsyncStorage. AsyncStorage is not encrypted, so on a rooted device this can allow attackers to read the token.
 >
 > **Authentication.** Biometrics unlock a stored key or credential. They don't replace the server check. High-risk actions like a transfer need a signature or an OTP.
 >
@@ -169,7 +185,7 @@ App hardening you know (say "I know", not "I shipped all"): jailbreak and root d
 
 ### How do you prevent a double transfer?
 
-> The button is disabled while the request is in progress, but that's only UX. The real protection is an idempotency key: the client creates one key per transfer, and the server ignores a second request with the same key. On the client, I keep one active request per transaction, and the UI follows that state. And I never retry a payment automatically after a timeout. I ask the server for the transaction status first.
+> To prevent this, we need two layers. The button is disabled while the request is in progress, but that's only UX. The real protection is an idempotency key: the client creates one key per transfer, and the server ignores a second request with the same key. On the client, I keep one active request per transaction, and the UI follows that state. And I never retry a payment automatically after a timeout. I ask the server for the transaction status first.
 
 ### What would you check in a code review for security?
 
@@ -177,7 +193,7 @@ App hardening you know (say "I know", not "I shipped all"): jailbreak and root d
 
 ### Certificate pinning vs public key pinning?
 
-> Pinning the certificate breaks when the certificate is renewed. Pinning the public key survives a renewal if the key stays the same. In both cases, ship a backup pin and plan the rotation.
+> The main difference is what happens at renewal. Pinning the certificate breaks when the certificate is renewed. Pinning the public key survives a renewal if the key stays the same. I would recommend public key pinning. In both cases, ship a backup pin and plan the rotation, because one downside of pinning is that an expired pin locks every user out.
 
 ---
 
@@ -189,7 +205,7 @@ App hardening you know (say "I know", not "I shipped all"): jailbreak and root d
 
 ### Optimistic UI in a banking app?
 
-> For likes or favourites, yes. For money, no. The user must see "processing" until the server confirms, and if the result is unknown after a timeout, I show "We are checking your transaction" and poll the status. Showing "success" before the server confirms is a bug in a banking app.
+> It depends on the risk. For likes or favourites, yes. For money, no. The user must see "processing" until the server confirms, and if the result is unknown after a timeout, I show "We are checking your transaction" and poll the status. Showing "success" before the server confirms is a bug in a banking app.
 
 ### Accessibility
 
@@ -197,9 +213,130 @@ App hardening you know (say "I know", not "I shipped all"): jailbreak and root d
 
 ### Performance as UX
 
-> Users feel performance as UX. I measure first, with the React DevTools profiler, the Hermes profiler, and the native profilers. Common fixes: tuned `FlatList`, memoized rows, Reanimated for animations, smaller images, lazy-loaded screens. In a micro front-end app, lazy-loading remote modules matters a lot for start time.
+See section 5A.
 
-Have one real before-and-after example. If you don't, say "My method is: measure, change one thing, measure again."
+---
+
+## 5A. Performance optimization
+
+### "How do you optimize performance in a React Native app?"
+
+> Users feel performance as UX. If a list lags or a screen freezes, the user doesn't think "slow JavaScript". They think the app is broken, and in a banking app, they stop trusting it.
+>
+> The process usually starts with measuring, not guessing. I measure first, change one thing, then measure again. I look at four areas: start time, rendering, the JS thread, and the network.
+
+Tools: React DevTools profiler, the Hermes profiler, Flipper or the performance monitor, Xcode Instruments and Android Studio Profiler for the native side. (Only name a tool you have really used.)
+
+### The four areas (fundamentals)
+
+**1. Start time.**
+> Hermes precompiles JavaScript to bytecode, so the app starts faster. Beyond that: lazy-load screens the user doesn't need at startup, load less on the first screen, and keep heavy native SDKs from initializing before they're needed. In a micro front-end app like MSB, each domain module is loaded at runtime only when the user opens it, so the host app starts with less code.
+
+**2. Rendering and lists.**
+> Most lag comes from re-renders. A component re-renders when its parent re-renders, its state changes, or its props change by reference. So I keep state close to where it's used, memoize list rows with `React.memo`, and pass stable callbacks with `useCallback`. For lists: `FlatList` or `FlashList`, stable `keyExtractor`, `getItemLayout` when rows have a fixed height, and tuned `windowSize` and `initialNumToRender`. For a long transaction history: pagination with infinite scrolling, so we fetch the next page when the user scrolls, not everything at once.
+
+**3. The JS thread vs the UI thread.**
+> JavaScript runs on its own thread. If I block it with heavy work, taps and animations slow down. So animations run on the UI thread with Reanimated, heavy work goes to native code or is split into smaller pieces, and I use `InteractionManager` to run non-urgent work after a screen transition.
+
+**4. Network and data.**
+> Cut down on unnecessary API calls: cache server data with React Query or RTK Query, remove duplicate requests, and fetch only what the screen shows. Smaller images, cached images, and the right size for the screen. This saves bandwidth too, which matters on mobile data.
+
+### In my projects
+
+> At MSB, the super app loads each domain module at runtime with Module Federation, so start time doesn't grow with every new module. Lazy-loading remote modules matters a lot for start time.
+>
+> At MyClip, video trimming and merging with FFmpeg ran in native code off the main thread and reported progress to JavaScript, so the UI never froze during export.
+>
+> In the Aimoji keyboard, a keyboard extension has a much smaller memory limit than an app. So stickers load as small files from the shared container, not all at once in memory.
+
+One real before-and-after case (fill in or delete): `[___]`
+> One screen was slow because `[...]`. I measured it with `[...]`. To fix this, I `[...]`. As a result, `[...]`.
+
+If you don't have a number, say: "I don't remember the exact figure, but my method is: measure, change one thing, measure again."
+
+### Likely performance questions (with answers)
+
+**Why does a component re-render? How do you stop unnecessary re-renders?**
+
+> A component re-renders for three reasons: its own state changes, its parent re-renders, or a context it uses changes. Props alone don't cause a re-render. The parent re-rendering does.
+>
+> To stop unnecessary re-renders, I first find them with the React DevTools profiler, which shows why each component rendered. Then the usual fixes: keep state close to where it's used, so a change doesn't re-render the whole screen. Wrap expensive children in `React.memo` and pass them stable props with `useCallback` and `useMemo`. Select only the data a component needs from the store, for example a narrow selector in Zustand or Redux, not the whole state. And split a big context into smaller ones, because every consumer re-renders when the context value changes.
+
+**Your `FlatList` lags with 1,000 transactions. What do you check first?**
+
+> I start by measuring: I turn on the performance monitor and check whether the JS thread or the UI thread drops frames. Then I check in this order:
+>
+> 1. **The row.** Is `renderItem` heavy? Is the row wrapped in `React.memo`? Are there inline functions or objects that change on every render? A common hidden cost is formatting dates and money inside every row. I format the data once, before it reaches the list.
+> 2. **Keys.** A stable `keyExtractor` with the transaction ID, never the index.
+> 3. **Layout.** If rows have a fixed height, `getItemLayout`, so the list doesn't need to measure each row.
+> 4. **List settings.** `initialNumToRender`, `maxToRenderPerBatch`, `windowSize`, and `removeClippedSubviews` on Android.
+> 5. **Data size.** Does the user really need 1,000 rows at once? Usually not. Pagination from the server with infinite scrolling is the real fix.
+>
+> If it's still slow after that, I would consider FlashList, which recycles row views instead of creating new ones.
+
+**What does Hermes do? What does the New Architecture change for performance?**
+
+> Hermes is a JavaScript engine built for React Native. It compiles JavaScript to bytecode at build time, not on the device, so the app starts faster and uses less memory. It's the default engine now.
+>
+> The New Architecture has three parts. **JSI** lets JavaScript call native code directly, without converting every message to JSON and sending it through the old async bridge. **TurboModules** load native modules lazily, only when they're first used, which helps start time. **Fabric** is the new renderer: it can measure and render synchronously when needed, and it supports React's concurrent features.
+>
+> To be honest, my native modules so far are bridge-based. I haven't shipped a TurboModule, but I understand the model, and I'd start from Codegen with a typed spec.
+
+(Check before the call whether Aurora on RN 0.80 has the New Architecture enabled. It is the default from RN 0.76.)
+
+**How do you find a memory leak?**
+
+> The typical sign is that memory grows every time the user opens and closes the same screen, and never comes back down. On low-end Android phones, the app eventually crashes.
+>
+> To find it, I repeat the same navigation several times and watch memory. On the JS side, I take two Hermes heap snapshots in Chrome DevTools and compare them to see which objects keep growing. On the native side, Xcode Instruments (Allocations and Leaks) and the Android Studio Memory Profiler.
+>
+> The common causes in React Native are listeners, timers, and subscriptions that are not removed in the `useEffect` cleanup, and a global cache that keeps growing. On the native side: a retain cycle in a Swift closure, or an Activity held by a long-lived object. See section 8.3.
+
+**`useMemo` vs `useCallback` vs `React.memo`?**
+
+> The main difference is what each one remembers.
+>
+> - `useMemo` remembers a **value**, the result of a calculation, for example a filtered and sorted transaction list.
+> - `useCallback` remembers a **function**, so its reference stays the same between renders.
+> - `React.memo` wraps a **component**, and skips its re-render when its props are the same by a shallow compare.
+>
+> They work together. `React.memo` on a child does nothing if the parent passes a new function on every render. So the parent uses `useCallback` to keep the function stable.
+>
+> But I don't add them everywhere. Memoization has its own cost, and it makes the code harder to read. I use it when the profiler shows a problem, or when the calculation is clearly expensive. Also, the React Compiler can now add memoization automatically, so I'd check whether the project uses it.
+
+Useful phrases: "I usually compare them based on ...", "For simple cases, I use ... For more complex cases, I may use ...", "It's straightforward to ...", "This has a big impact on user experience."
+
+---
+
+## 5B. How I work with AI in development
+
+### "Do you use AI tools? How?"
+
+> Yes, every day. But I use it in a clear process, not "AI writes, I merge". Let me walk you through it.
+>
+> **1. Context first.** Before I ask AI for code, I write what the ticket needs: the acceptance criteria, the constraints, and what is out of scope. Good input gives good output.
+>
+> **2. I decide the design.** I can use AI to compare options, but I make the decision about architecture, state, and security. AI proposes, I decide.
+>
+> **3. Small steps.** I generate code in small pieces and keep merge requests small, so every change is easy to review.
+>
+> **4. Tests.** AI is good at writing tests. I check that the tests check the right behaviour, especially the failure states, not only the happy path.
+>
+> **5. Review in two layers.** At NetComm I set up an AI-assisted merge request review on GitLab CI. It gives a fast first pass on every MR. Then a human reviews. And I always review anything that touches auth, storage, or money myself.
+
+### "How do you make sure AI-generated code is safe?"
+
+> AI is a fast junior developer. It doesn't own the risk. So I check the same things I check in any review: where tokens and personal data are stored, what gets logged, whether a secret is in the bundle, and whether a new library sends data somewhere. AI code often works on the happy path but misses the error state, the timeout, or the double tap. Those are exactly the parts I review most carefully.
+
+### "What about client data and confidentiality?"
+
+> This is very important in banking. I never paste secrets, keys, customer data or production logs into an AI tool. I follow the client's policy on which tools are allowed. If the bank doesn't allow AI tools on its code, I'm fine with that: the habits stay the same, small changes, tests, and careful review.
+
+### What AI changes for the team
+
+> With AI, writing code is faster, so the bottleneck moves to review and decisions. I think the team should invest in clear acceptance criteria, good tests, and fast review. That's where a developer adds the most value now.
+
+Fill in before the call: which tools you use day to day `[___]`, and one concrete example where AI saved time or where you caught a mistake in AI code `[___]`. Do not invent the example.
 
 ---
 
@@ -210,6 +347,17 @@ Have one real before-and-after example. If you don't, say "My method is: measure
 - **Task:** move the eKYC UI to Flutter without breaking a regulated flow.
 - **Action:** keep the SDKs native, design the bridge contract (NFC read, liveness open, result, cancel, completion), replacement navigation after the QR step, rollout behind Remote Config with a fallback to the old flow.
 - **Result:** the new flow could be released in steps with a rollback path. Lesson: the hard part is the boundaries.
+
+Spoken version (structures 80-107):
+> I'd like to talk about a time when I moved a regulated flow to a new UI stack. At that time, I was working on Finhay, a fintech app with over one million downloads. The project was about eKYC: ID capture, NFC reading of the ID chip, and a liveness check.
+>
+> One challenge was that the vendor SDKs for NFC and liveness were native, but the new UI was in Flutter. And this is account opening, so we couldn't break it.
+>
+> I started by mapping every step and every way it could fail. We decided to keep the SDKs native and design a small bridge contract: NFC read, liveness open, result, cancel and completion. After a step succeeds, I used replacement navigation, so the user can't go back into a finished step.
+>
+> To reduce the release risk, we rolled out the new flow behind Remote Config, with a fallback to the old native flow. As a result, we could release in steps and switch back without a hotfix.
+>
+> What I learned was that in a financial flow, the hard part is not the screen. It's the boundaries.
 
 Do not add numbers that are not on your CV. If they ask: "I don't remember the exact figure, but the main result was a safe rollout with a fallback."
 
@@ -226,10 +374,10 @@ Follow-ups to prepare:
 ## 7. Core React Native questions (short answers)
 
 **Zustand vs Redux Toolkit?**
-> Zustand for small to medium scope, little boilerplate. At MSB each micro front-end module has its own store, so it fits. Redux Toolkit when the app is large and many people touch the same state: Aurora has 11 slices and about 90 routes. Server data goes in RTK Query or React Query, UI state in the store.
+> It depends on the size of the app and the team. For a small project, I would choose Zustand: little boilerplate. At MSB each micro front-end module has its own store, so it fits. For a large project, where many people touch the same state, I would choose Redux Toolkit: Aurora has 11 slices and about 90 routes. Server data goes in RTK Query or React Query, UI state in the store.
 
 **Async and API calls?**
-> One HTTP client: base URL per environment, auth header, error normalization, typed results. Retry only idempotent requests. Cancel requests when the screen unmounts.
+> One HTTP client: base URL per environment, auth header, error normalization, typed results. If the request fails, I handle it in one place and retry only idempotent requests. Cancel requests when the screen unmounts.
 
 **New Architecture?**
 > JSI replaces the async bridge, TurboModules load lazily, Fabric renders synchronously. My native modules so far are bridge-based. I haven't shipped a TurboModule.
@@ -242,6 +390,164 @@ Check before the call whether Aurora on RN 0.80 runs with the New Architecture e
 
 **CI/CD?**
 > Fastlane, GitLab CI with macOS runners, Jenkins, App Center. Remote Config as a feature flag for risky changes.
+
+---
+
+## 7A. JavaScript runtime: call stack, memory and the event loop
+
+Why this matters for a mobile developer: React Native runs all your JavaScript on **one JS thread**. If you understand the call stack and the event loop, you understand why the app freezes, why `await` doesn't block, and why a leak grows. Link it back to section 8.2 (threads) and 8.3 (memory) when you answer.
+
+### 7A.1 Call stack and heap
+
+**Fundamentals.**
+> JavaScript has two memory areas. The **call stack** keeps track of which function is running. Every function call pushes a frame with its local variables. When the function returns, the frame is popped. The **heap** stores objects, arrays and closures. A variable on the stack only holds a reference to an object in the heap.
+
+Example:
+
+```ts
+function showBalance() {
+  const fee = 5;                               // primitive value, lives in the frame
+  const account = { id: 1, balance: 500 };     // object in the heap, the frame holds a reference
+  return format(account.balance - fee);        // format() pushes a new frame on top
+}
+```
+
+```text
+CALL STACK (top first)        HEAP
+──────────────────────        ────
+format()                      { id: 1, balance: 500 }  ◀─┐
+showBalance()  fee = 5,                                  │
+               account ──────────────────────────────────┘
+(global)
+```
+
+When `showBalance` returns, its frame is popped. The object in the heap has no reference anymore, so the garbage collector frees it later.
+
+Two details to mention:
+
+- **Primitives are copied by value, objects by reference.** Passing an object to a function passes a reference, so the function can change the original. That's why state in React must be updated immutably: `{ ...account, balance: 400 }`, not `account.balance = 400`.
+- **Stack overflow.** The stack has a limit. Infinite recursion gives `RangeError: Maximum call stack size exceeded`.
+
+(This is the mental model. Engines optimize the details, for example V8 can store some values differently. Say "conceptually" if they push.)
+
+### 7A.2 Garbage collection and memory leaks in JS
+
+**Fundamentals.**
+> JavaScript frees memory with a garbage collector, not with reference counting. It starts from the roots: global variables, the current call stack, and active closures. Everything it can reach from the roots stays. Everything it can't reach is freed. That's called mark and sweep. Engines also split the heap by age: most objects die young, so new objects are collected often and cheaply. Hermes uses a generational GC called Hades, which does most of its work concurrently to keep pauses short.
+
+So a leak in JavaScript means: **something is still reachable when it shouldn't be.** The common causes:
+
+| Cause | Example | Fix |
+|---|---|---|
+| Listener not removed | `AppState.addEventListener` in a screen, no cleanup | `return () => sub.remove()` in `useEffect` |
+| Timer not cleared | `setInterval` polling a transaction status | `clearInterval` in the cleanup |
+| Closure holds big data | A callback keeps a 5 MB response alive | Keep only the fields you need |
+| Cache that only grows | A global `Map` of every transaction ever loaded | Limit the size (LRU), or a `WeakMap` keyed by object |
+| Accidental global | Assigning to an undeclared variable (non-strict mode) | Strict mode, TypeScript, lint |
+
+How I find it: take two Hermes heap snapshots in Chrome DevTools, one before and one after opening and closing the screen several times, and compare which objects keep growing.
+
+### 7A.3 The event loop
+
+**Fundamentals.**
+> JavaScript runs on one thread, so it can only do one thing at a time. The event loop is how it still handles async work. The rule is:
+>
+> 1. Run the current synchronous code until the call stack is empty.
+> 2. Run **all** microtasks: promise callbacks, the code after an `await`, and `queueMicrotask`.
+> 3. Take **one** macrotask: a timer from `setTimeout`, an I/O callback, or an event, and run it.
+> 4. Run all microtasks again. Then the next macrotask. And so on.
+>
+> So microtasks always run before the next timer, even a `setTimeout` with 0 ms.
+
+**Practice puzzle 1** (very common in interviews):
+
+```ts
+console.log('1');
+setTimeout(() => console.log('2'), 0);
+Promise.resolve().then(() => console.log('3'));
+console.log('4');
+```
+
+Answer: `1 4 3 2`.
+> 1 and 4 are synchronous. 3 is a microtask, so it runs as soon as the stack is empty. 2 is a macrotask, so it waits for the next loop turn.
+
+**Practice puzzle 2** (`async` / `await`):
+
+```ts
+async function load() {
+  console.log('a1');
+  await null;
+  console.log('a2');
+}
+
+console.log('start');
+setTimeout(() => console.log('timeout'), 0);
+load();
+Promise.resolve().then(() => console.log('then'));
+console.log('end');
+```
+
+Answer: `start a1 end a2 then timeout`.
+> An `async` function runs synchronously until the first `await`. So `a1` prints right away. The code after `await` becomes a microtask. It was queued before `then`, so `a2` comes before `then`. The timeout comes last.
+
+**What this means in a React Native app.**
+> `await fetch()` does not block the JS thread. The request runs on a native background thread, and the code after `await` comes back later as a microtask. But a long synchronous loop, like sorting 10,000 transactions, does block the JS thread. While it runs, taps don't respond and JS-driven animations stop. See section 8.2.
+>
+> One more trap: microtasks can starve the app. If promise callbacks keep queuing new promise callbacks, the loop never gets to timers or events. So for a long job, I split it into chunks, or move it to native code.
+
+### 7A.4 Node.js event loop (if they ask about backend)
+
+**Fundamentals.**
+> Node.js uses the same idea, with libuv underneath. A loop turn goes through phases:
+>
+> 1. **timers:** `setTimeout` and `setInterval` callbacks
+> 2. **pending callbacks:** some system I/O callbacks
+> 3. **poll:** wait for new I/O, and run I/O callbacks, like a finished file read or an incoming request
+> 4. **check:** `setImmediate` callbacks
+> 5. **close callbacks:** for example a socket `close` event
+>
+> Between callbacks, Node empties two queues: first the `process.nextTick` queue, then the promise microtasks.
+
+```text
+   ┌─▶ timers ─▶ pending ─▶ poll (I/O) ─▶ check (setImmediate) ─▶ close ─┐
+   │                                                                      │
+   └──────────────────────────────────────────────────────────────────────┘
+        after each callback: process.nextTick queue, then promise microtasks
+```
+
+**Practice puzzle 3** (Node only):
+
+```ts
+setTimeout(() => console.log('timeout'), 0);
+setImmediate(() => console.log('immediate'));
+process.nextTick(() => console.log('nextTick'));
+Promise.resolve().then(() => console.log('promise'));
+console.log('sync');
+```
+
+Answer: `sync nextTick promise`, then `timeout` and `immediate`.
+> In the main script, the order of `timeout` and `immediate` is not guaranteed. It depends on how fast the loop starts. Inside an I/O callback, `immediate` always comes first, because the check phase comes right after poll.
+
+**Where the threads are in Node.**
+> Your JavaScript runs on one thread. Network sockets use the operating system's async I/O, so they don't need extra threads. File system work, DNS lookup, some crypto and zlib run on the libuv thread pool, 4 threads by default. CPU-heavy work in JavaScript, like hashing a big file in a loop, still blocks every request. For that, use worker threads or move it to a separate service.
+
+Only if accurate: connect this to the NestJS backend in Algorz ("our backend calls the AI provider asynchronously, so one slow AI call doesn't block other requests"). Say it only if you can explain how you handled timeouts there.
+
+### Spoken answer: "Explain the event loop"
+
+> JavaScript runs on one thread, with a call stack for the running functions and a heap for objects. The event loop lets it handle async work. First it runs the synchronous code until the stack is empty. Then it runs all microtasks, like promise callbacks and the code after `await`. Then it takes one macrotask, like a timer or an I/O callback, and repeats.
+>
+> In React Native, this explains two things. `await fetch` doesn't block the app, because the network runs natively and the result comes back as a microtask. But a long synchronous loop does block it, because there's only one JS thread. So I keep heavy work off the JS thread.
+
+### Likely questions
+
+- What's the output order of this code? (Practice the three puzzles out loud.)
+- Microtask vs macrotask: which runs first?
+- Does `await` block the thread?
+- Stack vs heap: where does an object live? What is passed by value and by reference?
+- What causes a memory leak in JavaScript? How do you find one?
+- `process.nextTick` vs `setImmediate` vs `setTimeout(fn, 0)` in Node?
+- Is Node.js single-threaded?
 
 ---
 
@@ -366,11 +672,11 @@ Only if accurate (MSB FIDO): "The private key is generated in Secure Enclave and
 
 ### How do you lead a small team?
 
-> Clear scope before code: I write what we build and what we don't build in this version. Small merge requests and code review for everything. Written decisions, so nobody needs to ask me twice. And I keep the security and payment parts under my own review.
+> Clear scope before code: I write what we build and what is out of scope for this version. Small merge requests and code review for everything. Written decisions, so nobody needs to ask me twice. And I keep the security and payment parts under my own review.
 
 ### Where do you see yourself in a few years?
 
-> In the next one or two years, I want to be a strong engineer on this team: deliver features, raise the quality bar on UX and security, and help in code reviews. After that, I'd like to grow into a technical lead or product owner role, because I enjoy connecting the product decisions with the technical ones. I already do that in my own team, and I'd like to do it at a bigger scale.
+> At this point, I'm looking for a banking project where UX and security really matter. In the next one or two years, I want to be a strong engineer on this team. I believe I can contribute by delivering features, raising the quality bar on UX and security, and helping in code reviews. After that, I want to take on more ownership and grow into a technical lead or product owner role, because I enjoy connecting the product decisions with the technical ones. I already do that in my own team, and I'd like to do it at a bigger scale.
 
 Keep it to this. Don't make the lead goal the main message in a developer interview.
 
@@ -381,7 +687,8 @@ Keep it to this. Don't make the lead goal the main message in a developer interv
 - React: hooks rules, `useEffect` cleanup, `useMemo` vs `useCallback`, why a component re-renders, keys
 - React Native: bridge vs JSI, Hermes, Fabric and TurboModules, `FlatList` tuning
 - TypeScript: `unknown` vs `any`, generics, discriminated unions, `as const`, utility types
-- Async JS: event loop, microtasks, `Promise.all` vs `allSettled`, race conditions, `AbortController`
+- Async JS: event loop, microtasks, `Promise.all` vs `allSettled`, race conditions, `AbortController` (section 7A)
+- JS memory: call stack vs heap, value vs reference, garbage collection, leaks (section 7A)
 - Security: Keychain accessibility levels, Keystore, pinning, token refresh with single flight, OWASP MASVS
 - Banking flows: idempotency, step-up auth, session timeout, screen privacy
 - Accessibility in RN: roles, states, labels, dynamic type
@@ -403,7 +710,7 @@ Likely live coding in TypeScript: a debounce hook, a paginated list with pull-to
 > NetComm is a good team, and I learned a lot about devices and local network security. But I want to go back to banking and fintech, where UX and security decide the product.
 
 **Why Finative?**
-> A banking project for an international bank is the domain I know best. The team comes from banking and fintech, so I'd learn the domain deeply. And the work is remote in English, which I already do.
+> I think this role is a good fit because a banking project for an international bank is the domain I know best. The team comes from banking and fintech, so I'd learn the domain deeply. And I work best in a team where people communicate clearly in English and write decisions down, which is how I already work remotely.
 
 **Questions to ask the interviewer:**
 1. What is the app architecture: single app or modules? Which RN version, and is the New Architecture on?
@@ -411,6 +718,8 @@ Likely live coding in TypeScript: a debounce hook, a paginated list with pull-to
 3. Who owns UX decisions day to day, and how do developers give feedback on designs?
 4. How is code review done, and what does "done" mean for a ticket?
 5. Is there a path for developers to take more ownership, like leading a feature or a module?
+6. Does the team use AI tools in development? What is the client's policy on AI and their code?
+7. How does the team track app performance, for example start time or crash rate?
 
 **Numbers to remember:**
 
